@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDQ3X8191M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CDQ3X8191M');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formation of finite-time singularities for the Boltzmann and Landau equations: source material, expositions and Lean formalisation.">
+  <meta name="theme-color" content="#FAF8F3">
+  <title>Boltzmann singularities</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <script defer src="assets/mathjax-config.js"></script>
+  <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <h1 class="site-title"><a class="brand" href="index.html" aria-label="Boltzmann singularities, home">Boltzmann <em>singularities</em><span class="brand-dot">.</span></a></h1>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="focusing.html">Kinetic focusing</a>
+        <a href="fluid.html">Fluid singularities</a>
+        <a href="torus.html">Periodic domain</a>
+        <a href="landau.html">Landau equation</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <div class="prose">
+        <section class="theory" aria-label="Singularities for the Boltzmann equation">
+          <p>This page is concerned with the <strong>formation of singularities</strong> for the Boltzmann equation. It describes a rarefied gas through its density \(f(t,x,v)\ge0\) of particles at position \(x\) with velocity \(v\),</p>
+          <div class="math-display" tabindex="0" role="group" aria-label="Boltzmann equation">
+            \[
+            \partial_t f+v\cdot\nabla_x f=Q^+(f,f)-f\,\nu_f,
+            \]
+          </div>
+          <p>where the gain term \(Q^+\) and the collision frequency \(\nu_f(v)=\int|v-w|^\gamma f(w)\,\mathrm dw\) account for binary collisions with kernel \(|v-w|^\gamma\). The range \(-3&lt;\gamma\le1\) goes from very soft potentials through the constant kernel to hard spheres. We also consider long-range interactions without angular cutoff, and the Landau equation with Coulomb interaction.</p>
+
+          <p><strong>Question:</strong> <em>Can smooth positive solutions with finite energy and entropy lose their regularity in finite time?</em></p>
+
+          <p><strong>In short:</strong> yes, for all physical collision kernels, with and without cutoff, and for the Landau equation with true Coulomb interaction. Uniformly in space the data decay like \(|v|^{-3-\gamma}\) with cutoff (between \(|v|^{-3}\) and \(|v|^{-4}\) for \(0\le\gamma\le1\)) and like \(|v|^{-2}\) for Landau; the long-range source material also claims, for any decay \(|v|^{-p}\) with \(p&gt;5\), blow-up of a time derivative whose order grows with&nbsp;\(p\).</p>
+
+          <p class="frontier">Since our data decay only polynomially uniformly in space, they do not contradict the conjecture of <a href="https://doi.org/10.1007/978-3-540-73705-6">Villani</a> (Conjecture&nbsp;1) of global smoothness for rapidly decreasing data, for cutoff hard potentials on the torus. <strong>Is this conjecture true?</strong> Deciding whether non-perturbative global well-posedness holds for data with stronger decay is the next frontier. In one space dimension the answer is positive: <a href="https://arxiv.org/abs/2612.02164">Zhu</a> proves it for hard spheres when \(\langle v\rangle^p f_{\mathrm{in}}\in L^\infty_{x,v}\) for some \(p&gt;6\), close to our decay assumptions, and <a href="https://arxiv.org/abs/2305.07626">Wynter</a> with additional cutoffs.</p>
+
+          <h2 class="section-title">What the results show</h2>
+          <p>The source material constructs strictly positive solutions which are smooth up to a time \(T\) and <strong>lose regularity at \(T\)</strong>. In most cases the collision frequency (for the Landau equation, the diffusion matrix) diverges at a point, \(\partial_t f\to-\infty\) there, and spatial derivatives become unbounded.</p>
+          <ul class="result-list">
+            <li><a href="focusing.html">Kinetic focusing</a>: in \(\mathbb R^3\) for all \(0\le\gamma\le1\), from real analytic data with finite mass, energy and entropy. The solution stays bounded. The mechanism extends to cutoff soft potentials \(-3&lt;\gamma&lt;0\) and to long-range interactions without angular cutoff; in this regime, a higher time derivative blows up.</li>
+            <li><a href="fluid.html">Fluid singularities</a>: in \(\mathbb R^3\) for the constant kernel (pseudo-Maxwell molecules) in the incompressible scaling, reproducing a Navier–Stokes blow-up profile from data of small relative entropy.</li>
+            <li><a href="torus.html">Periodic domain</a>: in \(\mathbb T^3\) for the constant kernel, from real analytic data of finite energy.</li>
+            <li><a href="landau.html">Landau equation</a>: in \(\mathbb R^3\) for the Coulomb interaction, from real analytic data small in \(H^2\cap C^2_b\) with finite mass, energy and entropy. The solution stays bounded, and its trace at the singular time is \(C^1\) but not twice differentiable in space.</li>
+          </ul>
+          <p>In all cases the data decay rapidly in velocity locally in space, but only algebraically uniformly in space.</p>
+        </section>
+
+        <section class="section section-callout" id="understanding" aria-labelledby="understanding-heading">
+          <h2 class="section-title" id="understanding-heading">Human understanding</h2>
+          <p>The proofs were found by OpenAI GPT-6.3 Astra. We do not claim credit or ownership for the ideas or proofs generated in the source material. We are working on a human understanding of these results: identifying the core mechanisms, assessing the relative importance of the arguments, relating them to the existing literature, exploring possible generalisations, building intuition for them and making the ideas accessible.</p>
+        </section>
+
+        <section class="section section-callout" id="collaborate" aria-labelledby="collaborate-heading">
+          <h2 class="section-title" id="collaborate-heading">Invitation</h2>
+          <p>This is a collaborative endeavour and we invite anyone to participate. We suggest the following workflow (not compulsory).</p>
+          <ol class="workflow" aria-label="Suggested workflow">
+            <li><span class="workflow-step">Step 1</span><strong>AI-generated source</strong> The original manuscript found by the AI. Polished mostly autonomously with heavy AI use.</li>
+            <li><span class="workflow-step">Step 2</span><strong>AI-assisted manuscript</strong> A detailed manuscript, prepared with AI assistance, to help understanding. The text is still largely AI-written, but every argument is fully understood, although not yet conceptualised.</li>
+            <li><span class="workflow-step">Step 3</span><strong>Human-written exposition</strong> A short exposition of the core ideas, written entirely by humans, incorporating the conceptual work, and submitted to arXiv.</li>
+          </ol>
+          <p>We work on steps 2 and 3 in a shared Overleaf project. Our goal is to write a joint exposition all together and submit it to arXiv. If you are interested, please <a href="#team">email us</a> for an invitation to the Overleaf project. You are equally welcome to discuss the arguments, push the methods, or share comments and ideas. Any contribution is very much welcome!</p>
+        </section>
+
+        <section class="section" id="team" aria-labelledby="team-heading">
+          <h2 class="section-title" id="team-heading">Current team</h2>
+          <ul class="team">
+            <li><a href="https://josephineahevans.wordpress.com/">Josephine Evans</a></li>
+            <li><a href="https://web.ma.utexas.edu/users/gualdani/">Maria Pia Gualdani</a></li>
+            <li><a href="https://angelikimenegaki.wordpress.com/">Angeliki Menegaki</a></li>
+            <li><a href="https://www.ceremade.dauphine.fr/~mischler/index.html">Stéphane Mischler</a></li>
+            <li><a href="https://cmouhot.wordpress.com/">Clément Mouhot</a></li>
+            <li><a href="https://lukasniebel.github.io/">Lukas Niebel</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>Boltzmann singularities · An open mathematical collaboration</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html#collaborate">Get in touch</a>
+        <a href="https://github.com/boltzmann-singularities">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

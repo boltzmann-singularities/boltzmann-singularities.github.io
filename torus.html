@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDQ3X8191M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CDQ3X8191M');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Finite-time singularities for the Boltzmann equation in the periodic box through a kinetic focusing mechanism.">
+  <meta name="theme-color" content="#FAF8F3">
+  <title>Periodic domain · Boltzmann singularities</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <script defer src="assets/mathjax-config.js"></script>
+  <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <p class="site-title"><a class="brand" href="index.html" aria-label="Boltzmann singularities, home">Boltzmann <em>singularities</em><span class="brand-dot">.</span></a></p>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="focusing.html">Kinetic focusing</a>
+        <a href="fluid.html">Fluid singularities</a>
+        <a href="torus.html" aria-current="page">Periodic domain</a>
+        <a href="landau.html">Landau equation</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <div class="prose">
+        <h1>Periodic domain</h1>
+        <nav aria-label="Periodic domain subtopics">
+          <ul class="resource-links">
+            <li><a href="#result">Result</a></li>
+            <li><a href="#proof">On the proof</a></li>
+            <li><a href="#material">Source material and Lean</a></li>
+          </ul>
+        </nav>
+
+        <section class="topic-section" id="result" aria-labelledby="result-heading">
+          <h2 id="result-heading">Result</h2>
+          <p>For the constant collision kernel on \(\mathbb T^3\times\mathbb R^3\), consider for small \(\varepsilon&gt;0\) the strictly positive real analytic datum of finite energy</p>
+          <div class="math-display" tabindex="0" role="group" aria-label="Initial datum on the torus">
+            \[
+            \begin{gathered}
+            f_{\mathrm{in}}(x,v)=\varepsilon\,B(\langle v\rangle)\sum_{k\in\mathbb Z^3}e^{-A(\langle v\rangle)|x+v-k|^2},\\[4pt]
+            B(R)=\frac{R^{-3}}{\log(e+R)^{9/10}},
+            \qquad
+            A(R)=1+R^{\frac43}\log(e+R)^{\frac1{12}}.
+            \end{gathered}
+            \]
+          </div>
+          <p>Here \(B\) is the amplitude and \(A\) tunes the concentration of the particles of velocity \(v\) around \(x=-v\) in \(\mathbb T^3\). The datum gives a unique global strictly positive conservative mild solution, continuously differentiable on \([0,1)\), with</p>
+          <div class="math-display" tabindex="0" role="group" aria-label="Singularity at the origin">
+            \[
+            \lim_{t\to1^-}\rho_f(t,0)=+\infty,
+            \qquad
+            \lim_{t\to1^-}\partial_t f(t,0,0)=-\infty .
+            \]
+          </div>
+          <p>Near the origin the \(C^{2,\alpha}_x\) norms at zero velocity, \(1/2&lt;\alpha&lt;1\), and the local \(L^2_vH^s_x\) norms, \(4&lt;s\le8\), become unbounded as \(t\to1^-\).</p>
+        </section>
+
+        <section class="topic-section" id="proof" aria-labelledby="proof-heading">
+          <h2 id="proof-heading">On the proof</h2>
+          <p>This transfers the <a href="focusing.html">kinetic focusing</a> mechanism to the periodic box: particles starting at \(x=-v\) modulo \(\mathbb Z^3\) meet at the origin at time one. In the whole space, conservation of energy in a translated frame preserves a Gaussian weight. On the torus the two inputs of a collision can come from different lattice translates, which are counted on affine planes. To continue globally, the non-zero spatial modes are estimated along free characteristics in Fourier variables and the entropy controls the spatial average.</p>
+          <div class="related resource-box" data-resource-type="human">
+            <span class="related-label">Human understanding</span>
+            <p>In preparation. Everyone is welcome to <a href="index.html#collaborate">join</a>.</p>
+          </div>
+        </section>
+
+        <section class="topic-section" id="material" aria-labelledby="material-heading">
+          <h2 id="material-heading">Source material and Lean</h2>
+          <div class="related resource-box" data-resource-type="source">
+            <span class="related-label">Source material</span>
+            <h3>Finite-time singularities for the Boltzmann equation in the periodic box: a kinetic focusing mechanism</h3>
+            <dl class="metadata">
+              <dt>Date</dt><dd><time datetime="2026-12-14">14.12.2026</time></dd>
+              <dt>Model</dt><dd>OpenAI GPT-6.3 Astra</dd>
+              <dt>Human contribution</dt><dd>No substantial human contribution</dd>
+            </dl>
+            <ul class="resource-links" aria-label="Periodic domain source material">
+              <li><a href="assets/files/Boltzmann-singularity-periodic.pdf">PDF</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-periodic.tex" download>LaTeX</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-periodic.tex.ots" download>Timestamp of the LaTeX source</a></li>
+            </ul>
+            <p class="timestamp-note">The timestamp is an <a href="https://opentimestamps.org">OpenTimestamps</a> proof anchored in the Bitcoin blockchain. See <a href="assets/files/README.md">how to verify it</a>.</p>
+          </div>
+          <div class="related resource-box" data-resource-type="lean">
+            <span class="related-label">Lean formalisation</span>
+            <ul class="resource-links" aria-label="Lean formalisation">
+              <li>A Lean formalisation is available <a href="https://github.com/boltzmann-singularities/lean/tree/torus">here</a>.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>Boltzmann singularities · An open mathematical collaboration</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html#collaborate">Get in touch</a>
+        <a href="https://github.com/boltzmann-singularities">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

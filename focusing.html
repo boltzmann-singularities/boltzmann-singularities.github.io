@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDQ3X8191M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CDQ3X8191M');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Finite-time singularities for the Boltzmann equation in the whole space through a kinetic focusing mechanism.">
+  <meta name="theme-color" content="#FAF8F3">
+  <title>Kinetic focusing · Boltzmann singularities</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <script defer src="assets/mathjax-config.js"></script>
+  <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <p class="site-title"><a class="brand" href="index.html" aria-label="Boltzmann singularities, home">Boltzmann <em>singularities</em><span class="brand-dot">.</span></a></p>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="focusing.html" aria-current="page">Kinetic focusing</a>
+        <a href="fluid.html">Fluid singularities</a>
+        <a href="torus.html">Periodic domain</a>
+        <a href="landau.html">Landau equation</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <div class="prose">
+        <h1>Kinetic focusing</h1>
+        <nav aria-label="Kinetic focusing subtopics">
+          <ul class="resource-links">
+            <li><a href="#result">Result</a></li>
+            <li><a href="#proof">On the proof</a></li>
+            <li><a href="#extensions">Extensions</a></li>
+            <li><a href="#material">Source material and Lean</a></li>
+          </ul>
+        </nav>
+
+        <section class="topic-section" id="result" aria-labelledby="result-heading">
+          <h2 id="result-heading">Result</h2>
+          <p>For the kernels \(|v-w|^\gamma\), \(0\le\gamma\le1\), in the whole space \(\mathbb R^3\), consider for small \(\varepsilon&gt;0\) the strictly positive real analytic datum</p>
+          <div class="math-display" tabindex="0" role="group" aria-label="Initial datum">
+            \[
+            \begin{gathered}
+            f_{\mathrm{in}}(x,v)=\varepsilon\,B(\langle v\rangle)\,e^{-(1+D(\langle v\rangle)^2)|x+v|^2},\\[4pt]
+            B(R)=\frac{R^{-3-\gamma}}{\log(e+R)^{9/10}},
+            \qquad
+            D(R)=R^{\frac{2-\gamma}{3}}\log(e+R)^{\frac1{24}}.
+            \end{gathered}
+            \]
+          </div>
+          <p>Here \(B\) is the amplitude and \(D\) tunes the concentration of the particles of velocity \(v\) around \(x=-v\). The datum has finite mass, energy and entropy, and gives a positive solution, smooth on \([0,1)\times\mathbb R^6\) and bounded by \(2\varepsilon B(\langle v\rangle)\), which admits a global conservative mild continuation. At the origin</p>
+          <div class="math-display" tabindex="0" role="group" aria-label="Singularity at the origin">
+            \[
+            \lim_{t\to1^-}\int_{\mathbb R^3}|w|^\gamma f(t,0,w)\,\mathrm dw=+\infty,
+            \qquad
+            \lim_{t\to1^-}\partial_t f(t,0,0)=-\infty,
+            \]
+          </div>
+          <p>and spatial derivatives of \(f\) at zero velocity become unbounded near \((t,x)=(1,0)\).</p>
+        </section>
+
+        <section class="topic-section" id="proof" aria-labelledby="proof-heading">
+          <h2 id="proof-heading">On the proof</h2>
+          <p>The construction is based on the compression of Nikol’skii (<em>Dokl. Akad. Nauk SSSR</em>, 1963, <a href="https://www.mathnet.ru/eng/dan28296">archive</a>). The transported local Maxwellian \(M(t,x,v)=e^{-|x+(1-t)v|^2}\) solves the Boltzmann equation: all particles starting at \(x=-v\) with velocity \(v\) meet at the origin at time one. Its mass is infinite, and gain and loss cancel identically.</p>
+          <p>The datum narrows the region about \(x=-v\) at large speeds. The energy stays finite and small, but \(\int|v|^\gamma f_{\mathrm{in}}(-v,v)\,\mathrm dv=\infty\). The collision frequency at the focus diverges, the loss dominates the gain and a singularity of \(f\) forms at zero velocity. The particles responsible for it come from arbitrarily far away; any extra power of velocity decay precludes this mechanism.</p>
+        </section>
+
+        <section class="topic-section" id="extensions" aria-labelledby="extensions-heading">
+          <h2 id="extensions-heading">Extensions</h2>
+          <p>The focusing mechanism is not restricted to \(0\le\gamma\le1\) with angular cutoff.</p>
+          <ul class="result-list">
+            <li><strong>Cutoff soft potentials.</strong> The same datum, with the same \(B\) and \(D\), works for all \(-3&lt;\gamma&lt;0\) and any integrable angular kernel. The solution stays bounded by \(2\varepsilon B(\langle v\rangle)\), the collision frequency diverges and \(\partial_t f\to-\infty\) at the origin as \(t\to1^-\), and spatial derivatives at zero velocity become unbounded. The conservative mild continuation is global in time for \(-2&lt;\gamma&lt;0\).</li>
+            <li><strong>Long-range interactions.</strong> For \(-3&lt;\gamma\le1\) and angular kernels with \(b(\cos\theta)\sin\theta\asymp\theta^{-1-2s}\), \(0\le s&lt;1\), which include all inverse power laws, and also with angular cutoff, the spatial width can be kept fixed. A datum decaying like \(\langle v\rangle^{-p}\) uniformly in \(x\), for any \(p&gt;5\), makes the time derivative of order \(k+1\), \(k=\lceil p-3-\gamma-2s\rceil\), tend to \(-\infty\) near the origin as \(t\to1^-\). The solution stays smooth in position and velocity and continues through the singularity.</li>
+          </ul>
+          <div class="related resource-box" data-resource-type="human">
+            <span class="related-label">Human understanding</span>
+            <p>In preparation. Everyone is welcome to <a href="index.html#collaborate">join</a>.</p>
+          </div>
+        </section>
+
+        <section class="topic-section" id="material" aria-labelledby="material-heading">
+          <h2 id="material-heading">Source material and Lean</h2>
+          <div class="related resource-box" data-resource-type="source">
+            <span class="related-label">Source material</span>
+            <h3>Finite-time singularities for the Boltzmann equation in the whole space: a kinetic focusing mechanism</h3>
+            <dl class="metadata">
+              <dt>Date</dt><dd><time datetime="2026-12-14">14.12.2026</time></dd>
+              <dt>Model</dt><dd>OpenAI GPT-6.3 Astra</dd>
+              <dt>Human contribution</dt><dd>No substantial human contribution</dd>
+            </dl>
+            <ul class="resource-links" aria-label="Kinetic focusing source material">
+              <li><a href="assets/files/Boltzmann-singularity-focusing.pdf">PDF</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-focusing.tex" download>LaTeX</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-focusing.tex.ots" download>Timestamp of the LaTeX source</a></li>
+            </ul>
+            <p class="timestamp-note">The timestamp is an <a href="https://opentimestamps.org">OpenTimestamps</a> proof anchored in the Bitcoin blockchain. See <a href="assets/files/README.md">how to verify it</a>.</p>
+          </div>
+          <div class="related resource-box" data-resource-type="lean">
+            <span class="related-label">Lean formalisation</span>
+            <ul class="resource-links" aria-label="Lean formalisation">
+              <li>A Lean formalisation is available <a href="https://github.com/boltzmann-singularities/lean/tree/focusing">here</a>.</li>
+            </ul>
+          </div>
+          <div class="related resource-box" data-resource-type="source">
+            <span class="related-label">Source material · Cutoff soft potentials</span>
+            <h3>Kinetic focusing for the Boltzmann equation with cutoff soft potentials</h3>
+            <dl class="metadata">
+              <dt>Date</dt><dd><time datetime="2026-12-16">16.12.2026</time></dd>
+              <dt>Model</dt><dd>OpenAI GPT-6.3 Astra</dd>
+              <dt>Human contribution</dt><dd>No substantial human contribution</dd>
+            </dl>
+            <ul class="resource-links" aria-label="Cutoff soft potentials source material">
+              <li><a href="assets/files/Boltzmann-singularity-cutoff-soft-focusing.pdf">PDF</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-cutoff-soft-focusing.tex" download>LaTeX</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-cutoff-soft-focusing.tex.ots" download>Timestamp of the LaTeX source</a></li>
+            </ul>
+            <p class="timestamp-note">The timestamp is an <a href="https://opentimestamps.org">OpenTimestamps</a> proof anchored in the Bitcoin blockchain. See <a href="assets/files/README.md">how to verify it</a>.</p>
+          </div>
+          <div class="related resource-box" data-resource-type="lean">
+            <span class="related-label">Lean formalisation · Cutoff soft potentials</span>
+            <ul class="resource-links" aria-label="Lean formalisation for cutoff soft potentials">
+              <li>A Lean formalisation is available <a href="https://github.com/boltzmann-singularities/lean/tree/cutoff">here</a>.</li>
+            </ul>
+          </div>
+          <div class="related resource-box" data-resource-type="source">
+            <span class="related-label">Source material · Long-range interactions</span>
+            <h3>Finite-time singularities for the long-range Boltzmann equation in the whole space: a kinetic focusing mechanism</h3>
+            <dl class="metadata">
+              <dt>Date</dt><dd><time datetime="2026-12-16">16.12.2026</time></dd>
+              <dt>Model</dt><dd>OpenAI GPT-6.3 Astra</dd>
+              <dt>Human contribution</dt><dd>No substantial human contribution</dd>
+            </dl>
+            <ul class="resource-links" aria-label="Long-range interactions source material">
+              <li><a href="assets/files/Boltzmann-singularity-focusing-noncutoff.pdf">PDF</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-focusing-noncutoff.tex" download>LaTeX</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-focusing-noncutoff.tex.ots" download>Timestamp of the LaTeX source</a></li>
+            </ul>
+            <p class="timestamp-note">The timestamp is an <a href="https://opentimestamps.org">OpenTimestamps</a> proof anchored in the Bitcoin blockchain. See <a href="assets/files/README.md">how to verify it</a>.</p>
+          </div>
+          <div class="related resource-box" data-resource-type="lean">
+            <span class="related-label">Lean formalisation · Long-range interactions</span>
+            <ul class="resource-links" aria-label="Lean formalisation for long-range interactions">
+              <li>A Lean formalisation is available <a href="https://github.com/boltzmann-singularities/lean/tree/noncutoff">here</a>.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>Boltzmann singularities · An open mathematical collaboration</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html#collaborate">Get in touch</a>
+        <a href="https://github.com/boltzmann-singularities">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

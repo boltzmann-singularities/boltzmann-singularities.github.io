@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDQ3X8191M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CDQ3X8191M');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Finite-time singularities for the Boltzmann equation in the whole space prescribing a Navier–Stokes blow-up profile.">
+  <meta name="theme-color" content="#FAF8F3">
+  <title>Fluid singularities · Boltzmann singularities</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <script defer src="assets/mathjax-config.js"></script>
+  <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <p class="site-title"><a class="brand" href="index.html" aria-label="Boltzmann singularities, home">Boltzmann <em>singularities</em><span class="brand-dot">.</span></a></p>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="focusing.html">Kinetic focusing</a>
+        <a href="fluid.html" aria-current="page">Fluid singularities</a>
+        <a href="torus.html">Periodic domain</a>
+        <a href="landau.html">Landau equation</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <div class="prose">
+        <h1>Fluid singularities</h1>
+        <nav aria-label="Fluid singularities subtopics">
+          <ul class="resource-links">
+            <li><a href="#result">Result</a></li>
+            <li><a href="#proof">On the proof</a></li>
+            <li><a href="#material">Source material and Lean</a></li>
+          </ul>
+        </nav>
+
+        <section class="topic-section" id="result" aria-labelledby="result-heading">
+          <h2 id="result-heading">Result</h2>
+          <p>Consider the Boltzmann equation for the constant kernel (pseudo-Maxwell molecules) in \(\mathbb R^3\) in the incompressible scaling, with Knudsen number \(\varepsilon\),</p>
+          <div class="math-display" tabindex="0" role="group" aria-label="Boltzmann equation in the incompressible scaling">
+            \[
+            \partial_t F+\varepsilon^{-1}v\cdot\nabla_x F=\varepsilon^{-2}Q(F,F).
+            \]
+          </div>
+          <p>Let \(u\) solve the Navier–Stokes equations, smooth on \([0,T)\), with compact rescaled trajectories near \(T\). There are \(\varepsilon\to0\) and strictly positive data, with relative entropy \(\varepsilon^{-2}\mathcal H(F_{\mathrm{in}}|M)\to\frac12\|u_{\mathrm{in}}\|_{L^2}^2\), giving positive classical solutions on \([0,T)\) such that</p>
+          <ul class="result-list">
+            <li>before \(T\), density and current converge to \((1,u)\) as \(\varepsilon\to0\);</li>
+            <li>for each fixed \(\varepsilon\), the current \(J_F\) reproduces the blow-up profile of \(u\) at \(T\), with \(\|\nabla_x J_F(t)\|_{L^2}\asymp(T-t)^{-1/4}\);</li>
+            <li>one can prescribe either density blow-up at the origin with \(\partial_tF(t,0,0)\to-\infty\), or bounded density with unbounded third spatial derivatives at zero velocity.</li>
+          </ul>
+          <p>The prescription does not require a fluid singularity: a self-similar solenoidal field such as \((T-t)^{-1/2}\Phi\big(x/\sqrt{T-t}\big)\) gives unconditional examples, even with \(u=0\) before \(T\).</p>
+        </section>
+
+        <section class="topic-section" id="proof" aria-labelledby="proof-heading">
+          <h2 id="proof-heading">On the proof</h2>
+          <p>Reproducing the same singular field relies on the Navier–Stokes blow-up of Alpöge, Buckmaster and Claude (<a href="https://github.com/tristanbuckmaster/navier-stokes">repository</a>), conditional on their profile hypothesis. The construction inverts free transport for the current on each space-time scale and adds particles in opposite directions to keep the distribution positive. It then estimates the attenuation of this small population of fast particles in a gas at equilibrium at infinity. At fixed \(\varepsilon\), the leading dynamics of the incoming particles near \(T\) is free transport.</p>
+          <div class="related resource-box" data-resource-type="human">
+            <span class="related-label">Human understanding</span>
+            <p>In preparation. Everyone is welcome to <a href="index.html#collaborate">join</a>.</p>
+          </div>
+        </section>
+
+        <section class="topic-section" id="material" aria-labelledby="material-heading">
+          <h2 id="material-heading">Source material and Lean</h2>
+          <div class="related resource-box" data-resource-type="source">
+            <span class="related-label">Source material</span>
+            <h3>Finite-time singularities for the Boltzmann equation in the whole space: prescribing a Navier–Stokes blow-up profile</h3>
+            <dl class="metadata">
+              <dt>Date</dt><dd><time datetime="2026-12-14">14.12.2026</time></dd>
+              <dt>Model</dt><dd>OpenAI GPT-6.3 Astra</dd>
+              <dt>Human contribution</dt><dd>No substantial human contribution</dd>
+            </dl>
+            <ul class="resource-links" aria-label="Fluid singularities source material">
+              <li><a href="assets/files/Boltzmann-singularity-fluid.pdf">PDF</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-fluid.tex" download>LaTeX</a></li>
+              <li><a href="assets/files/Boltzmann-singularity-fluid.tex.ots" download>Timestamp of the LaTeX source</a></li>
+            </ul>
+            <p class="timestamp-note">The timestamp is an <a href="https://opentimestamps.org">OpenTimestamps</a> proof anchored in the Bitcoin blockchain. See <a href="assets/files/README.md">how to verify it</a>.</p>
+          </div>
+          <div class="related resource-box" data-resource-type="lean">
+            <span class="related-label">Lean formalisation</span>
+            <ul class="resource-links" aria-label="Lean formalisation">
+              <li>A Lean formalisation is available <a href="https://github.com/boltzmann-singularities/lean/tree/fluid">here</a>.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>Boltzmann singularities · An open mathematical collaboration</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html#collaborate">Get in touch</a>
+        <a href="https://github.com/boltzmann-singularities">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
